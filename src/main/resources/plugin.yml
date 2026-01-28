@@ -1,0 +1,59 @@
+name: SkiesEconomy
+main: com.itzacat.Plugin
+author: ItzACat, SuperrSohrab
+version: 1.0
+api-version: 1.15
+softdepend: [Vault]
+description: A comprehensive economy plugin with Vault API support
+
+commands:
+  balance:
+    description: Check your balance or another player's balance
+    usage: /balance [player]
+    aliases: [bal, money]
+    permission: skieseconomy.balance
+  
+  pay:
+    description: Pay money to another player
+    usage: /pay <player> <amount>
+    permission: skieseconomy.pay
+  
+  eco:
+    description: Economy admin commands
+    usage: /eco <give|take|set> <player> <amount>
+    permission: skieseconomy.eco
+  
+  withdraw:
+    description: Withdraw money as a physical note
+    usage: /withdraw <amount>
+    permission: skieseconomy.withdraw
+
+permissions:
+  skieseconomy.*:
+    description: Gives access to all SkiesEconomy commands
+    children:
+      skieseconomy.balance: true
+      skieseconomy.balance.others: true
+      skieseconomy.pay: true
+      skieseconomy.eco: true
+      skieseconomy.withdraw: true
+  
+  skieseconomy.balance:
+    description: Check your own balance
+    default: true
+  
+  skieseconomy.balance.others:
+    description: Check other players' balances
+    default: op
+  
+  skieseconomy.pay:
+    description: Pay money to other players
+    default: true
+  
+  skieseconomy.eco:
+    description: Use economy admin commands
+    default: op
+  
+  skieseconomy.withdraw:
+    description: Withdraw money as physical notes
+    default: true

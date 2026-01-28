@@ -1,0 +1,13 @@
+# SkiesEconomy Configuration File
+
+economy:
+  # Starting balance for new players
+  starting-balance: 1000.0
+  
+  # Currency names
+  currency-name-singular: "Dollar"
+  currency-name-plural: "Dollars"
+  
+  # Enable Vault API integration
+  # Set to false if you want to use only the built-in API
+  use-vault: true
